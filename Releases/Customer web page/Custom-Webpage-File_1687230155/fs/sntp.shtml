@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" style="padding:0px;">
+<head>
+<title></title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" type="text/css" href="style2.css" />
+
+</head>
+<style>
+html { overflow-x:hidden; }
+</style>
+<!--#ntprot-->
+<script type="text/javascript" language="JavaScript"><!--
+function SetFormDefaults()
+{
+document.ntp.mmip1.value = mmip1;
+document.ntp.mmip2.value = mmip2;
+if(mmip3>2047)
+{
+mmip3=-(65536-mmip3);
+}
+document.ntp.mmip3.value = mmip3;
+}
+//-->
+</script>
+
+<body onload="SetFormDefaults();">
+<form action="ntp.cgi" method="get" name="ntp">
+<input name="port" value="0" type="hidden">
+<div class="top_content" style="width：auto; height:auto">
+  <div class="top">
+    <p>parameter</p>
+    </div>
+  <table width="100%" height="65" border="0" bordercolor="#CCCCCC">
+  <tbody>
+	   <tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">SNTP Server Addr1: </div></td>
+        <td><div align="left">
+            <!--#ntpip0--></div></td>
+      </tr> 
+	     <tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">SNTP  Server Addr2: </div></td>
+        <td><div align="left">
+            <!--#ntpip1--></div></td>
+      </tr>
+    <tr>
+      <td height="26" bordercolor="#F0F0F0" bgcolor="#FFFFFF"><div align="right">Sntp  Port: </div></td>
+      <td bordercolor="#F0F0F0" align="left"><input maxlength="5" size="5" name="mmip1" />
+      (0~65535)
+    </tr>
+	<tr>
+      <td height="26" bordercolor="#F0F0F0" bgcolor="#FFFFFF"><div align="right">Interval: </div></td>
+      <td bordercolor="#F0F0F0" align="left"><input maxlength="5" size="5" name="mmip2" />
+      (0~65535)
+    seconds
+	</tr>
+	<tr>
+      <td height="26" bordercolor="#F0F0F0" bgcolor="#FFFFFF"><div align="right">Time Zone Settings: </div></td>
+      <td bordercolor="#F0F0F0" align="left"><input maxlength="2" size="2" name="mmip3" />
+      (-12~12)
+    </tr>
+	</tbody>
+  </table>
+  </div>
+
+<button class="button" type="submit">Save</button>
+<button class="button" type="reset" onclick="window.location.href='ipconfig.shtml' ">Cancel</button>
+
+</form>
+
+	<div id="sidebar">
+      <ul>
+        <li>help</li>
+      </ul>
+	  <div id="help">
+	    <div align="left">
+	      <ul>
+	        <li id="lib"></li>
+	        <li></li>
+          </ul>
+        </div>
+	  </div>
+    </div>
+	
+</body>
+</html>

@@ -1,0 +1,396 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" style="padding:0px;">
+<head>
+<title></title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" type="text/css" href="style2.css" />
+
+</head>
+<style>
+html { overflow-x:hidden; }
+</style>
+<!--#p0vars--><!--#p0tvars--><!--#p0ipvar--><!--#uart0var-->
+<script type="text/javascript" src="cfg.js"></script>
+<body onLoad="SetFormDefaults()">
+<form  name="config" action="config.cgi" method="get">
+<div class="top_content" style="width：auto; height:auto">
+  <div class="top">
+    <p>Parameter</p>
+  </div>
+  <table width="100%" border="0" cellpadding="2" cellspacing="2">
+    <tbody>
+      <tr>
+        <td width="40%" bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Baud Rate: </div></td>
+        <td width="60%"><div align="left">
+          <input name="br" id="br" size="8" maxlength="7" />
+          bps(600~230400)bps</div></td>
+      </tr>
+      <tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Data Size: </div></td>
+        <td><div align="left">
+          <select size="1" name="bc">
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8" selected="selected">8</option>
+          </select>
+          bit</div></td>
+      </tr>
+      <tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Parity: </div></td>
+        <td><div align="left">
+          <select name="parity">
+            <option value="1">None</option>
+            <option value="2">Odd</option>
+            <option value="3">Even</option>
+            <option value="4">Mark</option>
+            <option value="5">Space</option>
+          </select>
+        </div></td>
+      </tr>
+      <tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Stop Bits: </div></td>
+        <td><div align="left">
+          <select size="1" name="stop">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            </select>
+          bit</div></td>
+      </tr>
+           <tr id="sermmod">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Serial Mode:</div></td>
+        <td><div align="left">
+          <select size="1"  name="flow" onchange="SetIPStatr()">
+            <option value="1">RS232</option>
+            <option value="5">RS485</option>
+            <option value="6">RS422</option>
+            <option value="8">Dial Switch</option> 	
+          </select>
+        </div></td>
+      </tr>
+           <tr id="runser">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Run Serial Mode:</div></td>
+        <td><div align="left">
+          <select size="1"  name="fnow"  disabled="disabled" >
+            <option value="1">RS232</option>
+            <option value="3">RS232</option>
+            <option value="5">RS485</option>
+            <option value="6">RS422</option>
+          </select>
+        </div></td>
+      </tr>	       
+      <tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Flow Mode:</div></td>
+        <td><div align="left">
+          <select size="1" name="xon"  id="xon">
+            <option value="0">NONE</option>          
+            <option value="3" id="xon1">RTS/CTS</option>
+            <option value="32">XON/XOFF</option> 			
+          </select>
+        </div></td>
+      </tr>      
+	        <tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">UART Packet Time: </div></td>
+        <td><div align="left">
+              <input maxlength="4" size="6" name="tim" />
+              <font size="-1">(0~255)</font>ms</div></td>
+      </tr>
+      <tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">UART Packet Length: </div></td>
+        <td><div align="left">
+              <input maxlength="4" size="6" name="num" />
+              <font size="-1">(0~1460)</font>chars</div></td>
+      </tr>
+	        <tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Sync Baudrate(RF2217 Similar): </div></td>
+        <td><div align="left">
+          <input name="srf" type="checkbox" value="1"/>
+        </div></td>
+      </tr>
+	  	        <tr >
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Enable Uart Heartbeat Packet: </div></td>
+        <td><div align="left">
+          <input name="srk" id="beat1" type="checkbox" value="1" onchange="SetIPStatl()" />
+        </div></td>
+      </tr>
+	  	 
+	        <tr id="beat2">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">  Uart Heartbeat Packet: </div></td>
+        <td>
+          <div align="left">
+             <!--#uhear1-->
+            </div>        </td>
+      </tr>
+	  	        <tr id="beat3">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right"> </div></td>
+        <td><div align="left">
+		  HEX:
+          <input name="srl" id="srl" type="checkbox" value="1" onchange="SetIPStath()"/>
+		  ASCII:
+		  <input name="srm" id="srm" type="checkbox" value="1" onchange="SetIPStati()"/>
+        </div></td>
+      </tr>	
+	   <tr id="beat4">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Beat Time: </div></td>
+        <td><div align="left">
+          <input maxlength="5" size="6" name="srz" />
+          <font size="-1">(1~65535)</font>s</div>          </td>
+      </tr>	    
+	        <tr>
+        <td  class="top"><div align="right">Socket A </div></td>
+        <td  class="top"><div align="left"> Parameters
+          </div></td>
+      </tr>
+      <tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Work Mode: </div></td>
+        <td><div align="left">
+          <select size="1" name="tnmode" onchange="SetIPState();">
+            <option value="0">UDP Client</option>
+            <option value="1" selected="selected">TCP Client</option>
+            <option value="2">UDP Server</option>
+              <option value="3">TCP Server</option>
+              <option value="4">Httpd Client</option>
+          </select>
+
+              <select size="1" name="mbtp" id="mbtp1"  onchange="SetIPState();" >
+                <option value="0">None</option>
+                <option value="1">ModbusTCP</option>
+				<option value="2" id="short_link">Short Connection</option>
+				<option value="3" id="short_link1">ALL</option>
+              </select>
+        </div>          </td>
+      </tr>
+<tr id="tcps1">
+      <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">TCP Server MAX Sockets:</div></td>
+       <td><div align="left">
+          <select name="tcpstx" size="1" id="linktype">
+            <option value="2" >1</option>
+            <option value="3" >2</option>         
+			<option value="4">3</option>
+            <option value="5" >4</option>
+			<option value="6">5</option>         
+             <option value="7" >6</option>
+			<option value="8">7</option>
+            <option value="9" selected="selected" >8</option>                  
+          </select>
+          Up to MAX
+          <select name="ticken" size="1">
+            <option value="0" selected="selected" >KICK</option>
+            <option value="1" >KEEP</option>                      
+      </select></div></td>
+       </tr>
+       <tr id="hpdh1">
+      <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Httpd Type:</div></td>
+       <td><div align="left">
+          <select name="urh" size="1" id="linktype">
+            <option value="16">GET</option>
+			<option value="32" selected="selected">POST</option>
+          </select>
+            Remove Httpd Head<input name="urf" type="checkbox" value="1" />
+       </div></td>
+      </tr>
+      <tr id="hpdh2">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Httpd URL(<100byte): </div></td>
+        <td><label>
+          <div align="left">
+            <!--#p0urlr-->
+            </div>
+        </label></td>
+        <tr id="hpdh3">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Httpd Client Header(&lt;180byte): </div></td>
+        <td><label>
+          <div align="left">
+            <!--#p0hhr-->
+            </div>
+        </label></td>
+      </tr>
+      <tr id="clien">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Remote Server Addr: </div></td>
+        <td><div align="left">
+              <!--#p0url1-->    [<!--#p0url-->]
+         </div></td>
+      </tr>
+	        <tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Local/Remote  Port Number: </div></td>
+	     <td><div align="left">
+          <input maxlength="5" size="6" name="tlp" />&nbsp;&nbsp;<input maxlength="5" size="6" name="trp" />
+        (1~65535)</div>
+         </td>
+      </tr>
+        <tr id="tlb1">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">UDP Not Check Remote PORT: </div></td>
+        <td><div align="left">
+          <input name="tlb" type="checkbox" value="1" />
+        </div></td>
+      </tr>
+      <tr id="time1">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"> <div align="right">Timeout Reconnection
+ : </div></td>
+  <td><div align="left">
+              <input maxlength="5" size="6" name="srh" />
+          (1~99999)s</div></td>
+      </tr>
+      <tr id="time2">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"> <div align="right">Disconnect Time
+ : </div></td>
+        <td><div align="left">
+              <input maxlength="7" size="6" name="srq" />
+          (2~255)s</div></td>
+      </tr>
+      <tr id="hpdh4">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"> <div align="right">Server Response Time
+ : </div></td>
+        <td><div align="left">
+              <input maxlength="7" size="6" name="ura" />
+          (2~255)s</div></td>
+      </tr>      
+	    <tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">PRINT: </div></td>
+        <td><div align="left">
+          <input name="sri" type="checkbox" value="1" />
+        </div></td>
+      </tr>
+	  	<tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">ModbusTCP Poll: </div></td>
+        <td><div align="left">
+          <input name="srj" type="checkbox" value="1" id="srj" onchange="SetIPStatq()"/>
+		  Poll Timeout :
+		  <input maxlength="4" size="6" name="rtt" />
+		  (200~9999)
+        ms</div></td>
+      </tr>
+	  	  	        <tr >
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Enable Net Heartbeat Packet: </div></td>
+        <td><div align="left">
+          <input name="srn" id="beat8" type="checkbox" value="1"  onchange="SetIPStatm()"/>
+        </div></td>
+      </tr>
+	  	 
+	        <tr id="beat5">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right"> Net Heartbeat Packet: </div></td>
+        <td>
+          <div align="left">
+             <!--#nhear1-->
+            </div>        </td>
+      </tr>
+	  	        <tr id="beat6">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right"> </div></td>
+        <td><div align="left">
+		  HEX:
+          <input name="sro" id="sro" type="checkbox" value="1" onchange="SetIPStatg()"/>
+		  ASCII:
+		  <input name="srp" id="srp" type="checkbox" value="1" onchange="SetIPStatk()"/>
+        </div></td>
+      </tr>	
+	   <tr id="beat7">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Beat Time: </div></td>
+        <td><div align="left">
+          <input maxlength="5" size="6" name="srr" />
+        (1~65535)
+        s</div>          </td>
+      </tr>	 
+<tr id="resg1">
+      <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Registry Type:</div></td>
+       <td><div align="left">
+         <select name="sru" size="1" id="sru" onchange="SetIPStatf();">
+           <option value="0" selected="selected">None</option>
+           <option value="1">USER Register</option>
+           <option value="2">USR Cloud</option>
+           <option value="4">MAC As Register</option>
+         </select>
+         
+         Location<select name="srg" size="1" id="srg" >
+           <option value="16" selected="selected">Connect With</option>
+           <option value="64">Data With</option>
+           <option value="80">ALL IN</option>
+       </select> 
+       </div></td>
+      </tr>
+	  	 
+	        <tr id="resg2">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right"> Net Registry Packet: </div></td>
+        <td >
+          <div align="left">
+             <!--#Regis1-->
+            </div>        </td>
+      </tr >
+	  	        <tr id="resg3">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right"> </div></td>
+        <td><div align="left">
+		  HEX:
+          <input name="srs" id="srs" type="checkbox" value="1" onchange="SetIPStats()"/>
+		  ASCII:
+		  <input name="srt" id="srt" type="checkbox" value="1" onchange="SetIPStatt()"/>
+        </div></td>
+      </tr>	 
+       <tr id="clou2">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Device ID: </div></td>
+        <td><div align="left">
+              <!--#clde0-->
+          </div></td>
+      </tr >
+	     <tr id="clou1">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Communications Code: </div></td>
+        <td><div align="left">
+              <!--#clpa0-->
+         </div></td>
+      </tr>
+	  	        <tr>
+        <td  class="top"><div align="right">Socket B </div></td>
+        <td  class="top"><div align="left"> Parameters
+          </div></td>
+      </tr>
+	       <tr>
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Work  Mode: </div></td>
+        <td><div align="left">
+          <select size="1" name="tnbode" id="tnbode" onchange="SetIPStateb();" >
+            <option value="0">UDP Client</option>
+            <option value="1" selected="selected">TCP Client</option>
+			  <option value="7" selected="selected">NONE</option>
+          </select>
+        </div>          </td>
+      </tr>
+	   <tr id="sockb1">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">Remote Server Addr: </div></td>
+        <td><div align="left">
+              <!--#p0urb1-->
+         </div></td>
+      </tr>
+	  <tr id="sockb2">
+        <td bordercolor="#FFFFFF" bgcolor="#FFFFFF" class="gr"><div align="right">
+          <div align="right">Remote  Port Number: </div>
+        </div></td>
+        <td><div align="left">
+          <input maxlength="5" size="6" name="trb" />
+        (1~65535)</div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<button class="button" type="submit">Save</button>
+<button class="button" type="reset" onclick="window.location.href='sernet1.shtml' ">Cancel</button>
+
+</form>
+
+	<div id="sidebas">
+      <ul>
+        <li>Help</li>
+      </ul>
+	  <div id="help">
+	    <div align="left">
+	      <ul>
+	        <li id="lia">Local Port</li>
+	        <li id="lib">1~65535. when TCP Client, set this to 0 means use random local port</li>
+	        <li id="lia">Remote Port</li>
+	        <li id="lib">1~65535</li>
+	        <li id="lia">Packet time/length</li>
+	        <li id="lib">default 0/0, means automatic packet mechanism; you can modify it as a none-zero value </li>			
+	        <li></li>
+          </ul>
+        </div>
+	  </div>
+	  </div>
+    </div>
+</body>
+</html>
